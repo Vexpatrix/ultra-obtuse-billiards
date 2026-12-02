@@ -1,0 +1,753 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Stable billiard orbits at the flat corner},pdfauthor={Daniel Duncan}}
+\setlength{\parskip}{0.18em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\title{\textcolor{accent}{Stable billiard orbits at the flat corner}}
+\author{Daniel Duncan\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\alpha\leq\beta$ be the two smaller angles of an obtuse triangle.
+Among triangles with $0<\alpha\leq\beta\leq b$, the lower limiting
+area fraction that admits a stable periodic billiard orbit is at least
+$165755527699/274877906944>3/5$ as $b\to0$. The same certificate gives
+more than $55\%$ for shrinking Euclidean disks in either the two
+acute angles or the plane of all three angles. The bound comes from a
+limit of alternating fans at the two acute vertices. A fan may have
+arbitrarily many reflections, but only its first and last rays of each
+parity enter the strip test. The resulting map is piecewise affine and
+admits an exact test for which limiting itineraries persist in finite
+triangles.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Triangular billiards, stable periodic orbits,
+orbit tiles, unfolding, interval certification.
+
+\section{Introduction}
+
+A periodic billiard path determines a word in the three sides of its
+triangle. A word is stable if it continues to give a periodic path
+throughout a neighborhood of the triangle. Schwartz studied triangles
+through covers by these neighborhoods, called orbit tiles
+\cite[Section~2]{schwartz}. Tokarsky, Garber, Marinov and Moore
+use tile covers to prove periodic existence through $112.3^\circ$
+\cite{tgmm}. Tokarsky and Marinov report coverage through $112.4^\circ$
+using both stable and unstable words \cite[Section~16]{tm}.
+Forni has announced a nonconstructive proof of periodic existence
+in every finite bounded polygon \cite[Theorem~1.1]{forni}.
+Long words already occur away from the flat corner.
+Near the $(\pi/6,\pi/3,\pi/2)$ triangle, even the shortest periodic
+word can have unbounded length \cite[Theorem~1.1]{schwartznear}.
+Hooper and Schwartz use infinite families of words near isosceles
+triangles \cite[Theorem~1.4]{hooperschwartz}. At the flat corner a short list of
+instructions can describe a word whose length goes to infinity.
+
+Vorobets, Gal'perin and Stepin obtained a limiting area fraction of
+$1/3$ for triangles carrying their isolated periodic paths at the flat
+corner \cite[Sections~9--10]{vgs}. These odd-period paths are stable
+under perturbations of the table. Doubling their words gives even
+words whose unfoldings close by a translation \cite[Section~8A]{vgs}.
+Halbeisen and
+Hungerb\"uhler described examples by unfolding to auxiliary triangles
+\cite[Section~3]{hh}. Here I keep the unfolded fans themselves. Both
+acute angles tend to zero, their ratio stays in view, and two phases
+record the rounding needed to make the fan lengths integers.
+These coordinates give a finite certificate for a statement about
+arbitrarily long words in a shrinking region of angle space.
+
+Write $\mathcal S$ for the triangles admitting a stable regular periodic
+orbit and put $\Delta_b=\{(\alpha,\beta):0<\alpha\leq\beta\leq b\}$.
+Area is ordinary Lebesgue area in the two angle coordinates.
+
+\begin{theorem}\label{thm:density}
+With the cutoffs $\Delta_b$,
+\[
+ \liminf_{b\downarrow0}
+ \frac{|\mathcal S\cap\Delta_b|}{|\Delta_b|}
+ \;\geq\;\frac{165755527699}{274877906944}\;>\;0.603015 .
+\]
+\end{theorem}
+
+\section{Two fans and their limiting heights}
+
+Label the vertices $A,B,C$ with angles $\alpha,\beta,\pi-\alpha-\beta$
+and write $0=BC$, $1=CA$, $2=AB$. Set $AB=1$. In the unfolding, reflect
+the current copy in the side just crossed. If the final copy is a
+translate by $H\ne0$, a line parallel to $H$ gives a regular orbit
+whenever it crosses the specified sides in their relative interiors
+and in their specified order. In a convex triangle, a line meeting the
+entry and exit sides in their interiors passes through the copy
+between those two crossings. Strict inequalities preserve this
+condition under perturbation when the linear part of the unfolding
+remains the identity.
+
+The notation $(s,L)$ denotes a crossing of side $0$ followed by $L$
+alternating crossings of sides $1$ and $2$, beginning on side $s$.
+For $k\geq1$ put
+\[
+ \beta=\frac{\pi}{2(k+1+\tau)},\qquad
+ \alpha=\frac{\pi}{N+u},\qquad
+ \rho=\frac{\alpha}{\beta},
+ \qquad 0<\tau<1,\quad 0\leq u<2,\quad N\in2\Z_{>0} .
+\]
+A leg $(d,s,\ell)$ means $k+d$ copies of $(2,1)$ followed by
+$(s,N+\ell)$. The first part rotates around $B$. The second rotates
+around $A$. Every $d,\ell$ used below is fixed as $k$ tends to infinity.
+
+Use a horizontal reference line, divide vertical coordinates by
+$\alpha$, and start a leg with the directed side $AB$ at angle
+$\alpha r$ modulo $2\pi$. Let $\sigma\in\{1,-1\}$ be the orientation
+of the copy and let $y$ be the height of $B$. Put
+\[
+ \delta=\begin{cases}\sigma&s=2,\\-\sigma&s=1,\end{cases}
+ \qquad
+ e=\begin{cases}0&\ell\text{ even},\\3-2s&\ell\text{ odd}.\end{cases}
+\]
+After the caps and the next crossing of $0$, the orientation is
+$-\sigma$ and the angle of $AB$ is $\pi+\alpha a$ modulo $2\pi$.
+After the long fan the angle is $\alpha r'$ modulo $2\pi$. Alternating
+the two reflections gives the exact angle updates
+\begin{equation}\label{eq:step}
+ a=r+\frac{2\sigma}{\rho}(\tau-d),\quad
+ r'=a+\delta(\ell+e-u),\quad
+ \sigma'=(-1)^{\ell+1}\sigma .
+\end{equation}
+In the limit the height of $A$ after the caps is $z=y+a$ and that of
+the new $B$ is $y'=z+r'$. This uses $AC\to(1+\rho)^{-1}$ and
+$\sin(\alpha t)/\alpha\to t$.
+
+The table lists the vertices needed for a horizontal line to cross
+the leg. Heights are limiting heights in the scaled coordinates.
+A sign means the side of the line on which the vertex must lie.
+Write $q=1+\rho$ and $c=y+(\sigma+\rho a)/q$. The long fan ends
+on $AB$ if $\sigma'=\delta$, and on $CA$ if $\sigma'=-\delta$.
+Figure~\ref{fig:leg} shows where the cap ends and the long fan begins.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.15cm,y=2.55cm,font=\small]
+  \coordinate (Ain) at (-0.9991,-0.0217);
+  \coordinate (B) at (0,-0.0650);
+  \coordinate (A) at (0.9991,-0.0234);
+  \coordinate (C) at (0.3336,0.0066);
+  \coordinate (Bout) at (1.9971,0.0398);
+  \begin{scope}[draw=accent!45]
+    \foreach \x/\y in {-0.7501/0.5963,-0.4869/0.8084,0.1699/0.9205,
+                       0.4885/0.8076,0.7513/0.5950,0.9282/0.3070,
+                       -0.3335/0.0072,-0.2141/0.2007,0.0003/0.2762,0.2146/0.2003}
+      \draw (B)--(\x,\y);
+  \end{scope}
+  \begin{scope}[draw=black!30]
+    \foreach \x/\y in {0.0453/0.2769,0.5065/0.4250,0.6106/0.8980,
+                       1.0220/0.6424,1.4499/0.8692,1.5214/0.3902,1.9713/0.2109}
+      \draw (A)--(\x,\y);
+  \end{scope}
+  \draw[black!55,->] (-1.10,0)--(2.20,0) node[right] {height $0$};
+  \draw[accent!80] (B)--(C)--(A);
+  \draw[accent,thick,->] (Ain)--node[below] {$\alpha r$} (B);
+  \draw[accent,thick,->] (A)--node[below] {$\pi+\alpha a$} (B);
+  \draw[accent,thick,->] (A)--node[pos=.55,below] {$\alpha r'$} (Bout);
+  \foreach \vertex in {B,A,C,Bout} \fill[accent] (\vertex) circle (1.4pt);
+  \node[below] at (B) {$B:\ y$};
+  \node[below] at (A) {$A:\ z$};
+  \node[above right=2pt] at (Bout) {$B_{\rm out}:\ y'$};
+  \node[anchor=south west,fill=white,inner sep=1.5pt] (Cheight) at (.41,.11) {$C:\ c$};
+  \draw[black!55] (Cheight.south west)--(C);
+  \node at (0,1.07) {caps about $B$};
+  \node at (1.22,1.07) {long fan about $A$};
+\end{tikzpicture}
+\caption{Selected rays of a finite leg with $\sigma=+1$ and $s=1$.
+The arrows show the directed side $AB$ on entry, after the final
+$BC$ crossing of the cap, and after the long fan. The height labels
+use the notation of the limiting calculation.}
+\label{fig:leg}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vertex & Height & Sign\\
+\midrule
+$B$ in the caps & $y$ & $-\sigma$\\
+First and last $C$ in the caps & $y+(\sigma-\rho r)/q,\ c$ & $\sigma$\\
+First and last $A$ in the caps & $y-r+2\sigma/\rho,\ z+2\sigma/\rho$ & $\sigma$\\
+$A$ in the long fan & $z$ & $\delta$\\
+First two far vertices, $s=2$ & $y,\ c-2\sigma/q$ & $-\delta$\\
+First two far vertices, $s=1$ & $c,\ y+2\sigma$ & $-\delta$\\
+Last two far vertices, on $AB$ last & $y',\ z+(r'-\delta)/q$ & $-\delta$\\
+Last two far vertices, on $CA$ last & $z+(r'+\sigma')/q,\ y'-2\delta$ & $-\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the transverse component of $C-B$ in the initial
+frame gives $(\sigma-\rho r)/q$ as the leading height of $C$
+relative to $B$. Across the last $0$ crossing, the
+frame points the other way and the relative height is
+$(\sigma+\rho a)/q$. The first cap crossing of $AB$ occurs after a
+turn of $-2\sigma\beta$ from the initial frame. Its $A$ therefore
+has limiting height $y-r+2\sigma/\rho$. The last such crossing occurs
+a turn of $2\sigma\beta$ before the frame with angle $\pi+\alpha a$.
+In the long fan the far vertices alternate between radii $1$ and
+$AC$ about $A$. Apply the angle increments $\delta\alpha$ between
+consecutive rays, with first ray at $\pi+\alpha a$ for $s=2$ and
+$\pi+\alpha(a-\sigma)$ for $s=1$. The last ray lies at
+$\alpha r'$ for $AB$ or $\alpha(r'+\sigma')$ for $CA$.
+This gives the last four rows.
+
+\begin{lemma}\label{lem:transfer}
+In a list of $T$ legs, let $r_i,a_i,\sigma_i,\delta_i,e_i$ be given
+by \eqref{eq:step}. Suppose $\sigma_T=\sigma_0=1$ and the four integers
+\begin{equation}\label{eq:balance}
+ \sum_i\sigma_i,\qquad \sum_i\sigma_i d_i,\qquad
+ \sum_i\delta_i,\qquad \sum_i\delta_i(\ell_i+e_i)
+\end{equation}
+are zero. Choose $r_0$ so that $\sum_i(r_i+a_i)=0$.
+If every upper height in the table strictly exceeds every lower
+height, the resulting word gives a stable periodic orbit in all
+sufficiently flat triangles of these phases. This holds uniformly
+on compact parameter sets where the inequalities are strict and
+$\rho>0$.
+\end{lemma}
+
+\begin{proof}
+There is a unique choice of $r_0$ because each $r_i$ and $a_i$ changes
+by the same amount when $r_0$ changes. It gives $y_T=y_0$, since
+$\sum_i(a_i+r_{i+1})=\sum_i(a_i+r_i)$ by angle closure.
+The four sums make the finite rotation zero by \eqref{eq:step}.
+Equivalently, expanding the reflections before substituting the
+phases gives zero coefficients of $\alpha$ and $\beta$. This is the
+usual equal-count test for a stable even word.
+
+Choose a line strictly between the two lists of heights. Its limiting
+clearances at the listed vertices remain strict for small $\alpha$.
+Lift the angles of the rays in each radius class to a monotone
+sequence starting at $\pi+o(1)$. In the caps the step is
+$-2\sigma\beta$ and the final angle is $\pi-\sigma\pi+o(1)$.
+In the long fan the step is $2\delta\alpha$ and the final angle
+is $\pi+\delta\pi+o(1)$. The endpoints of each sequence are on
+the opposite side of the trial line from their pivot. Their sine
+therefore has sign $\sigma$ in the caps and $-\delta$ in the
+long fan. Together with the lifted angles this places both
+endpoints in $(0,\pi)$ for positive sine and $(\pi,2\pi)$ for
+negative sine. Every intermediate angle belongs to the same
+interval. On it the sine with the prescribed sign is concave,
+so the smaller of the two endpoint clearances bounds the
+clearance at every intermediate vertex.
+
+Orient a crossed side with the current triangle on its left.
+The pivot and far-end signs put its lower endpoint first. This
+holds at the first side of each fan and persists as the copy
+orientation and side labels alternate. The line travels out of
+each copy at that side, so the crossings occur in the specified
+order.
+
+The caps fix $B$. Each long fan takes its next $B$ a horizontal
+distance $2+o(1)$ forward. The finite translation therefore has
+horizontal component $2T+o(1)$ and vertical component $o(\alpha)$.
+All vertices stay within a bounded horizontal span. Rotating the
+reference line by $o(\alpha)$ makes it parallel to the translation
+and preserves the scaled clearances. The angle expansions and
+clearance bounds are uniform on the stated compact sets.
+\end{proof}
+
+\section{Taking area in angle coordinates}
+
+\begin{lemma}\label{lem:measure}
+For any finite union $E$ of boxes in
+$(\rho,\tau,u)\in(0,1]\times[0,1]\times[0,2]$ with $\rho$ bounded
+away from zero, the proportion of $\Delta_b$ whose phases lie in $E$
+converges to $\frac12\int_E d\rho\,d\tau\,du$ as $b\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+The angle area element is $\beta\,d\rho\,d\beta$, so a complete
+band at fixed $k$ has a uniform $\rho$ marginal. Its relative
+$\tau$ density tends uniformly to $1$, since the Jacobian in $\tau$
+is proportional to $(k+1+\tau)^{-3}$. At fixed $\tau$,
+\[
+ \frac u2=\left\{\frac{k+1+\tau}{\rho}\right\},
+\]
+where braces denote fractional part. On a closed interval of positive
+$\rho$, put $x=1/\rho$. Partition the resulting interval into full
+periods of $\{(k+1+\tau)x\}$ with at most two partial periods. The
+weight $x^{-2}$ varies by $O(k^{-1})$ on a full period, uniformly in
+$\tau$. Comparison with its value at one endpoint of each period
+proves uniform phase averaging. Integrate in $\tau$ and sum over
+the disjoint interiors of the boxes. The one band that may be
+cut by $\beta=b$ has area $O(b^3)$, while $|\Delta_b|=b^2/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+The cap phase has a useful slant at small $\rho$. A change of one
+in $\tau/(\rho/2)$ makes the same change in the angle increment
+for every ratio. I therefore use intervals of $\rho$ with straight
+vertical sides and shear the grid between them.
+
+On a ratio interval $[a/D,(a+1)/D]$ with right endpoint at most $1/2$, put
+$J=\lfloor 2D/(a+1)\rfloor$, $L=\lceil J/2\rceil$ and $R=J-L$.
+For $0\leq w\leq1$ use the charts
+\[
+ \begin{array}{ll}
+  2\tau=(j+w)\rho & (0\leq j<L),\\
+  2\tau=2-(j+w)\rho & (0\leq j<R),\\
+  2\tau=L\rho+w(2-J\rho). &
+ \end{array}
+\]
+The first two lists start from opposite ends of the cap phase.
+The third fills the space between them, which is nonnegative
+since $J\rho\leq2$. Above $1/2$ use the single chart $\tau=w$.
+The charts have disjoint interiors and fill each ratio interval
+across the whole cap phase.
+
+The word list supplies fixed words and families with cap offsets $d$
+and fan descriptors $(s,m,c)$, giving $\ell=c-2mj$ for an integer shift
+$j$. For each shifted family the verifier also tries the descriptors
+$(3-s,m,c)$ with the same cap offsets. The three bands up to $1/2$
+use six additional four-leg families from the supplied data, together
+with their side-swapped versions. The verifier checks
+\eqref{eq:balance} for each candidate.
+Multiply every upper-minus-lower height difference of a $T$-leg word
+by $2T\rho(1+\rho)$. The resulting polynomials have integer coefficients.
+After substitution of any chart they are at most quadratic in $\rho$
+and affine in the pair $(w,u)$. On the ratio interval, expand
+in the three quadratic Bernstein polynomials. Each coefficient attains
+its minimum over a $(w,u)$ cell at a corner. Strict positivity at all
+corners suffices because the Bernstein polynomials are nonnegative
+and sum to one.
+
+For a fixed $w$ cell and word, these inequalities give an interval
+of admissible integer $u$ indices. The verifier takes the union of
+the intervals before counting, so a cell covered by several words
+contributes only once. In a chart of the form
+$2\tau=c_0+c_1\rho+(w_0+w_1\rho)w$, each cell of an
+$n_w$ by $n_u$ grid in $(w,u/2)$ has normalized phase volume
+\[
+ \frac{|2Dw_0+(2a+1)w_1|}{4D^2 n_w n_u}.
+\]
+The Jacobian $(w_0+w_1\rho)/2$ has constant sign in each interval.
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Ratio band & $D$ & $n_w$ (strips / other) & $n_u$ & Phase volume\\
+\midrule
+$[1/256,1/64]$ & 256 & $64/64$ & 2048 & $10972937/2147483648$\\
+$[1/64,1/8]$  & 128 & $120/128$ & 8192 & $13384344029/257698037760$\\
+$[1/8,1/2]$   & 256 & $160/256$ & 8192 & $275195065327/1374389534720$\\
+$[1/2,1]$     & 512 & $384$ & 8192 & $556847725/1610612736$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The integer replay gives the four entries in the last column.
+Their sum is the claimed fraction. The lowest band is worth just
+over half a percentage point, enough to take the sum past three
+fifths. Ratios below $1/256$ contribute zero to this count.
+Figure~\ref{fig:bins} shows the certified share within each ratio bin.
+Each cell has a boundary of zero phase volume and can be
+approximated from inside by boxes. Apply Lemma~\ref{lem:transfer}
+on compact subsets of the cell interiors and use
+Lemma~\ref{lem:measure} to take their area.
+\end{proof}
+
+\begin{corollary}
+Let $\gamma=\pi-\alpha-\beta$. In the ordered sector
+$0<\alpha\leq\beta$, write $E_b$ for either of the cutoffs in the table.
+The quantity $\liminf_{b\downarrow0}|\mathcal S\cap E_b|/|E_b|$
+has the corresponding lower bound.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Cutoff & Lower bound\\
+\midrule
+$\alpha^2+\beta^2\leq b^2$ & $57.0306\%$\\
+$\alpha^2+\beta^2+(\gamma-\pi)^2\leq b^2$ & $55.2796\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}
+For a cutoff $\beta\leq b\,g(\rho)$ with $g$ positive and
+continuous, the limiting phase law has density
+\[
+ \frac{g(\rho)^2}{\int_0^1 g(t)^2\,dt}\,d\rho\,d\tau\,\frac{du}{2}.
+\]
+For step functions this follows by applying Lemma~\ref{lem:measure}
+on each ratio interval with its own cutoff. For continuous $g$,
+bracket it above and below by step functions. The area between the
+two cutoffs is $b^2/2$ times the integral of the difference of their
+squares, so the relative error tends to zero. As before, approximate
+the marked cell interiors by boxes.
+
+The unnormalized weights for the two disks, up to constants that
+cancel, are $(1+\rho^2)^{-1}$ and $(1+\rho+\rho^2)^{-1}$.
+Their integrals on $[0,1]$ are $\pi/4$ and $\pi/(3\sqrt3)$.
+Both weights decrease. For each recorded volume with right endpoint
+$i/16$, use the weight there, treating $1/64$ as the right endpoint
+of the separate lowest band. The replay sums these rational products
+and uses $\pi<355/113$ and $\sqrt3>265/153$ to bound the integrals
+above. The percentages are rounded down. In the three-angle plane
+the area element has an extra constant factor $\sqrt3$, which
+cancels in the ratio.
+\end{proof}
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=9.2cm,y=0.038cm,font=\small]
+ \foreach \p in {0,20,40,60,80} {
+   \node[left] at (0,\p) {$\p\%$};
+   \draw[black!13] (0,\p)--(1,\p);
+ }
+ \foreach \r in {0,0.25,0.5,0.75,1}
+   \node[below] at (\r,0) {$\r$};
+ \draw[black!55,->] (0,0)--(1.06,0) node[right] {$\rho$};
+ \draw[black!55,->] (0,0)--(0,85);
+ \draw[accent,line width=0.8pt]
+ (0.0000,43.377) -- (0.0625,43.377) --
+ (0.0625,47.899) -- (0.1250,47.899) --
+ (0.1250,49.718) -- (0.1875,49.718) --
+ (0.1875,51.029) -- (0.2500,51.029) --
+ (0.2500,53.200) -- (0.3125,53.200) --
+ (0.3125,54.624) -- (0.3750,54.624) --
+ (0.3750,54.772) -- (0.4375,54.772) --
+ (0.4375,57.024) -- (0.5000,57.024) --
+ (0.5000,60.632) -- (0.5625,60.632) --
+ (0.5625,64.345) -- (0.6250,64.345) --
+ (0.6250,66.781) -- (0.6875,66.781) --
+ (0.6875,68.172) -- (0.7500,68.172) --
+ (0.7500,69.642) -- (0.8125,69.642) --
+ (0.8125,72.168) -- (0.8750,72.168) --
+ (0.8750,74.812) -- (0.9375,74.812) --
+ (0.9375,76.622) -- (1.0000,76.622);
+ \draw[accent!70,densely dashed]
+   plot[domain=0:1,samples=33] (\x,{100*(\x-\x*\x/2)});
+\end{tikzpicture}
+\caption{The solid line gives the certified share of the two phases
+in each aspect ratio bin of width $1/16$. The omitted ratios below
+$1/256$ count as zero in the first bin. The dashed curve gives the
+two-leg share $\rho-\rho^2/2$ at fixed $\rho$.}
+\label{fig:bins}
+\end{figure}
+
+\section{The induced map}
+
+The word test gives a way to certify a proposed itinerary. The same
+geometry can be used to find one. Begin with the reference line at
+height zero, and assume $\sigma y<0$ and
+$Y=1+\sigma(qy-\rho r)\in(0,2)$ at entry to the caps. The exit
+condition on the last cap gives
+\[
+ d=\left\lfloor\tau+\frac{1+\sigma(qy+\rho r)}2\right\rfloor .
+\]
+The last cap requires $\sigma q c>0$. If $\sigma q c\geq2$,
+then $\rho\sigma z=\sigma q c-1-\sigma y>1$. The long fan
+would start on $AB$, where its second endpoint has the wrong
+sign by the table. Thus $0<\sigma q c<2$, which is exactly
+the floor rule, with $\sigma q c=2\eta$ for the fractional
+part $\eta$ of its argument. These bounds and $0<Y<2$
+give the two cap $A$ signs in the table. Choose $s=1$ if
+$z$ has the same sign as $y$ and $s=2$ otherwise. In either
+case $\delta=\operatorname{sgn}(z)$. For $s=1$ the inequality
+$\rho\sigma z<0$ also gives $\sigma y>2\eta-1>-1$,
+which supplies the second far-vertex sign.
+
+The possible increments in the long fan have the form
+$r'-a=\delta(2n-u)$ with $n\in\Z$, since $\ell+e$ is even.
+The integer $n$ is chosen by
+\begin{equation}\label{eq:choose}
+ \bigl|\delta(z+r')+\rho|z|\bigr|<1 .
+\end{equation}
+The quantity inside the outer absolute value advances by $2$ when
+$n$ advances by $1$. Away from the boundaries there is exactly
+one choice. If $\delta(z+r')<0$ the last side is $AB$ and
+$\sigma'=\delta$. If $\delta(z+r')>0$ the last side is $CA$
+and $\sigma'=-\delta$. To see \eqref{eq:choose}, put
+$D=\delta(z+r')$ and $P=\rho|z|$. If $D<0$, the preceding $C$
+must have negative signed height but the next $C$ must have
+positive signed height, giving $-1<D+P<1$. If $D>0$, the
+last $C$ requires $D+P<1$ and the preceding $B$ is below the
+line since $D<1<2$. The forbidden equalities are vertex hits.
+
+On each open branch the update $(y,r)\mapsto(z+r',r')$ has
+derivative $\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$.
+The map also has a global inverse away from switching boundaries.
+To see this, write the section as
+$\sigma=-\operatorname{sgn}(y)$ and $|y+\rho(y-r)|<1$.
+The cap involution is $I_B(y,r,\sigma)=(y,-a,\sigma)$.
+It exchanges $Y$ with $2\eta$ at fixed $y$.
+The other factor, $K_A=F\circ I_B$, fixes the pivot
+$z=y-r$ and replaces $r$ by $-r+\delta(2n-u)$.
+It chooses $n$ so that $|y'+\rho z|<1$ and sets
+$\sigma'=-\operatorname{sgn}(y')$. A second application
+keeps $z$ and $n$ and restores $r$ and $y$. The original
+section inequality guarantees that it chooses this $n$.
+Thus $K_A$ is an involution as well. The map
+$F=K_A\circ I_B$ is area preserving and reversible.
+
+Balanced two-leg returns occupy exactly $1/3$ of the phase
+volume. Indeed, balance forces opposite orientations, equal
+cap offsets $d$, the same starting side, and a common even
+fan offset $\ell$. Write $t=2(\tau-d)/\rho$ and $v=u-\ell$.
+With $\sigma_0=1$, return in height gives $y_1-y_0=t>0$.
+The opposite pivot signs require $v>0$. Averaging the two
+incoming $Y$ coordinates gives $1-t/2-\delta\rho v/2$.
+The two outgoing cap coordinates have average
+$1-t/2+\delta\rho v/2$. Both must be positive, giving
+$t+\rho v<2$. Hence $d=0$. Since $\ell$ is even and
+$0<u<2$, the smallest positive $v$ is $u$ at $\ell=0$.
+Conversely, the choice $s=1$, $y_0=-t/2$ and $r_0=-(t+u)/2$
+gives both steps whenever $t+\rho u<2$. Integrating
+$0<\tau<\rho-\rho^2u/2$ with the phase measure gives $1/3$.
+
+The same phase inequality follows from the isolated-path construction
+of Vorobets, Gal'perin and Stepin \cite[Section~9A, inequality~(7)]{vgs}.
+In their two fan indices take $k_A=N/2$ and $k_B=k+1$. The cotangents of
+$k_A\alpha$ and $k_B\beta$ are $\tan(u\alpha/2)$ and $\tan(\tau\beta)$,
+respectively. Denote these cotangents by $C_A$ and $C_B$. Their
+inequality reads
+\[
+ \tan\alpha\tan\beta(1+C_A C_B)>
+ \tan\alpha\,C_A+\tan\beta\,C_B .
+\]
+Divide by $\beta^2$ and let $\beta$ tend to zero at fixed limiting
+phases. Away from equality the limiting condition is
+$\rho>u\rho^2/2+\tau$.
+
+Four legs already increase the lower bound without a grid.
+Take $[(0,1,0),(0,2,-3)]^2$. For $0<\rho\leq1/2$, this word
+works on
+\[
+ 0<u<\frac1{1+\rho},\qquad 2+u<t<3-\rho u,
+ \qquad t=\frac{2\tau}{\rho}.
+\]
+The first two steps take $(2-t,-2-u,1)$ to $(t-2-u,t-2,-1)$
+and then to $(t-2,2+u,-1)$. Substitution puts each state in the
+section, gives $0<2\eta<2$ at each cap and gives negative pivot
+heights $-u$ and $t-4-u$. The first two steps negate the state,
+and the next two restore it. The four rotation sums vanish.
+Since $t>2$, this region is disjoint from the two-leg region.
+Its normalized volume is
+\[
+ \int_0^{1/2}\frac{\rho}{4}
+   \int_0^{1/(1+\rho)} (1-(1+\rho)u)\,du\,d\rho
+ =\frac1{16}-\frac{\log(3/2)}8.
+\]
+Exhausting both open phase regions by boxes and applying
+Lemmas~\ref{lem:transfer} and~\ref{lem:measure} gives the
+lower bound $1/3+1/16-\log(3/2)/8>0.345$.
+
+Around a return to the same regular state, the change in $r$ is an integer
+combination of $2\tau/\rho,-2/\rho,-u,1$, with coefficients
+given by \eqref{eq:balance}. For almost every triple these four
+numbers are rationally independent. To see this, multiply a
+putative relation by $\rho$ and take the countable union of the
+zero sets of nonzero polynomials. Any regular periodic itinerary
+therefore has zero rotation for every nearby triple, and its
+strict height inequalities give an open parameter neighborhood.
+At a rational triple one must check the four integers separately.
+
+For example, at $(\rho,\tau,u)=(1/2,1/4,1/4)$ the four legs have
+$d=\ell=0$ and starting sides $1,1,2,2$. A period in $(y,r,\sigma)$ is
+\[
+ (-3/4,-1/2,+),\quad(1/2,3/4,-),\quad
+ (-1/4,-1/2,+),\quad(1/2,1/4,-).
+\]
+Substitution gives strict inequalities in the height table, and the
+four sums are zero. Consequently the itinerary belongs to an open
+set of phases. At a specified triple one realizes the limit by
+choosing the least even $N$ at least $\pi/(\rho\beta)-u$.
+The finite ratios are at most $\rho$ and tend to it, and the
+two phases are exact.
+This choice supplies finite triangles for every
+sufficiently large band index.
+
+Rotation balance matters even when the limiting path closes.
+At $(\rho,\tau,u)=(1/2,1/4,1)$ the map fixes
+$(y,r,\sigma)=(-11/8,-5/2,+1)$ with one leg $(-1,2,-3)$.
+Its balance vector is $(1,-1,1,-4)$. The four terms cancel at
+the given triple. The finite word has $k-1$ blocks $(2,1)$
+and a final block $(2,N-3)$, each of even total length and
+each beginning on side $0$. The signed count of side $0$
+is $k$, which rules out combinatorial stability.
+
+Symmetry gives a shorter way to search for returns. Write
+$v=(2\tau/\rho,-2/\rho,-u,1)$. On a branch each involution acts on
+the angle by $r\mapsto-r+g\cdot v$, with
+\[
+ g_B=(-\sigma,-\sigma d,0,0),\qquad
+ g_A=(0,0,\delta,2n\delta).
+\]
+Suppose a regular alternating path $Z$ carries a fixed point of
+$J_0\in\{I_B,K_A\}$ to a fixed point of $J_1\in\{I_B,K_A\}$.
+Start $Z$ with the involution other than $J_0$ and stop just before
+the next application of $J_1$. Write the angle update along $Z$ as
+$r\mapsto\varepsilon r+t\cdot v$, with $\varepsilon=\pm1$.
+The doubled path $J_0Z^{-1}J_1Z$ closes. Composing the angle
+updates gives its formal increment vector
+\[
+ \varepsilon(\varepsilon g_0+2t-g_1),
+\]
+where $g_i$ is the branch vector of $J_i$ at the fixed point.
+For the transfer test this vector must vanish in $\Z^4$. Opposite
+involution types are ruled out modulo two, since $g_B$ is odd
+in the first coordinate and $g_A$ in the third.
+
+Even two cap fixed points can give a nonzero vector. At
+$(\rho,\tau,u)=(1/2,1/4,1/2)$ the four states, in order, are
+\[
+ (-23/12,-13/2,+1),\quad(-17/12,-6,+1),\quad
+ (1/12,-3/2,-1),\quad(-17/12,-3,+1).
+\]
+The legs are $(-3,2,-11),(-2,2,-4),(1,1,-4),(-2,2,-11)$.
+The strict cap, pivot and exit inequalities hold at all four states.
+The first and third satisfy $r=\sigma(d-\tau)/\rho$ and hence
+are fixed by $I_B$. The four sums are $(2,-8,4,-32)$, which
+give zero when evaluated at these phases.
+
+An exact census gives balanced words at 195 of 200 points of a
+Halton sample \cite{halton}. If $R_p(n)$ is the radical inverse of $n$ in base
+$p$, the samples are $(h_2(n),h_3(n),2h_5(n))$ for $1\leq n\leq200$,
+where $h_p(n)=1/50+(24/25)R_p(n)$. For each supplied word the
+verifier solves the height return, checks the four sums, and
+computes a strict interval of starting heights. The 190 original
+certificates are supplemented by an earlier 516-leg itinerary
+at $n=164$ (index 163 in the word list) and four from direct shooting with 54 to
+234 legs. These are checks at individual phase points. The area
+bound uses the certified cells in Theorem~\ref{thm:density}.
+
+\section{A reversible tail}
+
+Write $X=\sigma r$ and $[x]_2=x-2\lfloor x/2\rfloor$.
+For $X<-(3+2\rho)/\rho$, one has $\sigma y<-2$ and
+$\rho\sigma z=2\eta-1-\sigma y>1$, where
+$\eta=\{\tau+\rho X+Y/2\}$. The long fan starts and ends
+on $AB$ and preserves $\sigma$. In these coordinates
+the tail map is $G=K\circ I$, where
+\begin{align*}
+ I(Y,X)&=\bigl(Y+2(\tau+\rho X-d),\,-X+2(d-\tau)/\rho\bigr),\\
+ K(Y,X)&=\bigl(\widehat Y,\,X+\widehat Y-Y\bigr),\qquad
+ \widehat Y=[Y-2X-u]_2 ,
+\end{align*}
+and $d=\lfloor\tau+\rho X+Y/2\rfloor$.
+The intermediate coordinates are $(2\eta,-\sigma a)$.
+The exit inequality gives
+$Y'=[2\eta+2\sigma a-u]_2$ and $X'=-\sigma a+Y'-2\eta$.
+
+These formulas continue the tail map to the cylinder
+$[0,2)\times\R$, with $Y$ taken modulo two. The geometric
+interpretation applies while an orbit is in the tail.
+The two factors are involutions. In $I$ the fractional
+part $\eta$ and $Y/2$ exchange places and $d$ stays fixed.
+In $K$ the second application gives
+$[2Y-\widehat Y-2X-u]_2=Y$ and restores $X$.
+Each branch of each factor has determinant $-1$.
+Thus $G$ preserves area and $IGI=G^{-1}$.
+
+When $\rho=p/q$ is rational, both factors commute with
+$X\mapsto X+q$. A quotient cycle of period $T$ can lift to
+a path with $G^T x=x+(0,C)$, where $C$ is a multiple of $q$.
+If the cycle meets the fixed set of $I$ on the quotient,
+choose a lift $x$ at that point. The two formulas
+$G^{-T}Ix=IG^T x=Ix+(0,C)$ and $G^{-T}Ix=Ix-(0,C)$
+then force $C=0$. The second equality uses that
+$Ix-x$ is itself an integer multiple of $(0,q)$.
+
+There are cycles with nonzero drift. At
+$(\rho,\tau,u)=(1/2,1/3,1/3)$, four applications to
+$(Y,X)=(103/300,-100)$ return $Y$ and add $4$ to $X$.
+The point $I(Y,X)=(101/100,-304/3)$ follows the reversed quotient
+cycle and subtracts $4$ from $X$ in four steps.
+Every point of the latter forward orbit stays in the geometric tail.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\textbf{Reproduction.}\quad
+With Python 3.10 or later and NumPy, run
+\texttt{python -B refine\_density.py} in the ancillary directory.
+It prints the four exact volumes, the two disk bounds and the
+bin heights in Figure~\ref{fig:bins}. The word lists are plain JSON.
+The command \texttt{python -B check\_limit.py} replays the displayed
+limit orbits and the Halton sample using rational arithmetic.
+\end{minipage}\par
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{1pt}
+\bibitem{forni}
+G.~Forni, Existence of a periodic orbit for billiards in polygons,
+\href{https://arxiv.org/abs/2606.10102}{arXiv:2606.10102} (2026).
+
+\bibitem{halton}
+J.~H.~Halton, On the efficiency of certain quasi-random sequences of
+points in evaluating multi-dimensional integrals,
+\emph{Numerische Mathematik} \textbf{2} (1960), 84--90.
+\doi{10.1007/BF01386213}.
+
+\bibitem{hh}
+L.~Halbeisen and N.~Hungerb\"uhler,
+On periodic billiard trajectories in obtuse triangles,
+\emph{SIAM Review} \textbf{42} (2000), 657--670.
+\doi{10.1137/S0036144599355725}.
+
+\bibitem{hooperschwartz}
+W.~P.~Hooper and R.~E.~Schwartz,
+Billiards in nearly isosceles triangles,
+\emph{Journal of Modern Dynamics} \textbf{3} (2009), 159--231.
+\doi{10.3934/jmd.2009.3.159}.
+
+\bibitem{schwartznear}
+R.~E.~Schwartz,
+Obtuse triangular billiards I: Near the $(2,3,6)$ triangle,
+\emph{Experimental Mathematics} \textbf{15} (2006), 161--182.
+\doi{10.1080/10586458.2006.10128961}.
+
+\bibitem{schwartz}
+R.~E.~Schwartz,
+Obtuse triangular billiards II: One hundred degrees worth of periodic trajectories,
+\emph{Experimental Mathematics} \textbf{18} (2009), 137--171.
+\doi{10.1080/10586458.2009.10128891}.
+
+\bibitem{tgmm}
+G.~Tokarsky, J.~Garber, B.~Marinov and K.~Moore,
+One hundred and twelve point three degree theorem,
+\href{https://arxiv.org/abs/1808.06667}{arXiv:1808.06667} (2018).
+
+\bibitem{tm}
+G.~W.~Tokarsky and B.~Marinov, Obtuse billiards, 2021.
+\href{https://gwtokarsky.github.io/docs/Obtuse\%20Billiards.pdf}{Author's copy}.
+
+\bibitem{vgs}
+Ya.~B.~Vorobets, G.~A.~Gal'perin and A.~M.~Stepin,
+Periodic billiard trajectories in polygons: generating mechanisms,
+\emph{Russian Mathematical Surveys} \textbf{47} (1992), 5--80.
+\doi{10.1070/RM1992v047n03ABEH000893}.
+\end{thebibliography}
+
+\end{document}
