@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Stable billiard orbits at the flat corner
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/ultra-obtuse-billiards
+license: CC-BY-4.0
+keywords:
+- Triangular billiards
+- stable periodic orbits
+- orbit tiles
+- unfolding
+- interval certification
+- obtuse triangles
+- polygonal billiards
+- dynamical systems
+- piecewise affine map
+- limiting density
+preferred-citation:
+  type: unpublished
+  title: Stable billiard orbits at the flat corner
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-03'
+  year: 2026
+  doi: 10.5281/zenodo.24766235
+  url: https://doi.org/10.5281/zenodo.24766235
+  notes: Preprint deposited on Zenodo.
